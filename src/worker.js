@@ -52,8 +52,33 @@ function normalize(value) {
   return email
 }
 
+// Some browsers probe MP4s with a tiny range request before starting playback.
+// Static Assets can return the full file even when the client requested a range.
+async function trailer(request,assets) {
+  const response = await assets.fetch(request)
+  if (response.status !== 200) return response
+  const headers = new Headers(response.headers)
+  headers.set('Accept-Ranges','bytes')
+  const range = request.headers.get('Range')
+  const match = range && /^bytes=(\d*)-(\d*)$/.exec(range)
+  if (request.method !== 'GET' || !match || (!match[1] && !match[2]) ||
+      (request.headers.has('If-Range') && request.headers.get('If-Range')!==headers.get('ETag'))) {
+    return new Response(response.body,{headers})
+  }
+  // Only the fixed 5 MB trailer is served here.
+  const video = await response.arrayBuffer()
+  const size = video.byteLength
+  const start = match[1] ? Number(match[1]) : Math.max(0,size-Number(match[2]))
+  const end = match[1] && match[2] ? Math.min(size-1,Number(match[2])) : size-1
+  if (start>end) return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}})
+  headers.set('Content-Range',`bytes ${start}-${end}/${size}`)
+  headers.set('Content-Length',String(end-start+1))
+  return new Response(video.slice(start,end+1),{status:206,headers})
+}
+
 async function handle(request,env) {
   const {origin,pathname} = new URL(request.url)
+  if (pathname === '/promo.mp4') return trailer(request,env.ASSETS)
   if (pathname === '/api/health' && request.method === 'GET') {
     await ready(env.DB)
     await env.DB.prepare('SELECT 1 FROM waitlist LEFT JOIN counts ON 0 LIMIT 1').first()

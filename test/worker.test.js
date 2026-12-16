@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs'
 const config=JSON.parse(readFileSync('wrangler.jsonc','utf8'))
 const mf=new Miniflare(convertV4MiniflareOptions({
   modules:true,scriptPath:config.main,compatibilityDate:config.compatibility_date,
+  serviceBindings:{ASSETS:async()=>new Response("0123456789")},
   d1Databases:['DB'],ratelimits:Object.fromEntries(config.ratelimits.map(r=>[r.name,{simple:r.simple,namespace_id:r.namespace_id}]))
 }))
 after(()=>mf.dispose())
@@ -40,4 +41,11 @@ test('counters store only approved fields and respect opt-outs',async()=>{
  const db=await mf.getD1Database('DB')
  assert.deepEqual((await db.prepare('SELECT event,detail,total FROM counts ORDER BY event').all()).results,[
   {event:'game_preview',detail:'0',total:1},{event:'view',detail:'',total:2}])
+})
+test('trailer handles initial probes, seeking, suffixes and invalid offsets',async()=>{
+ for (const [range,status,expected] of [['0-1',206,'01'],['7-',206,'789'],['-3',206,'789'],['12-',416,'']]){
+  const res=await mf.dispatchFetch(origin+'/promo.mp4',{headers:{range:'bytes='+range}})
+  assert.equal(res.status,status)
+  assert.equal(await res.text(),expected)
+ }
 })
