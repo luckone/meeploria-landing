@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeploria — Game night, anywhere</title>
+<meta name="description" content="Discover online board games, vote on what to play and plan game nights with friends. Join the Meeploria early access waitlist.">
+<link rel="icon" href="logo.svg"><link rel="preload" href="kingdom.png" as="image">
+<link rel="stylesheet" href="site.css"><script type="module" src="site.js"></script>
+</head><body id="top">
+<header>
+ <a class="brand" href="#top"><img src="logo.svg" alt="">Meeploria</a>
+ <nav><a href="#games" data-i="games">Games</a><a href="#how" data-i="how">How it works</a><a href="#faq" data-i="faq">FAQ</a></nav>
+ <div class="actions">
+ <label class="language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><span id="locale">EN</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+ <select aria-label="Language"><option value="en">English</option><option value="uk">Українська</option></select></label>
+ <button class="lime short" data-join data-i="join">Join waitlist</button>
+ <button class="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <div class="scene"></div>
+  <div class="copy">
+   <div class="eyebrow"><b></b><span data-i="soon">Coming soon</span></div>
+   <h1><span data-i="title">Game night,</span><br><em data-i="accent">anywhere.</em></h1>
+   <p data-i="lead">Play board games online with friends. Pick a game, gather your crew, and share a table from anywhere.</p>
+   <div class="buttons">
+    <button class="lime" data-join><span data-i="join">Join waitlist</span><svg viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <button class="watch"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg><span data-i="watch">Watch trailer</span><small>0:24</small></button>
+   </div>
+  </div>
+ </section>
+ <section id="games">
+  <div class="row"><h2 data-i="explore">Explore the games</h2><div class="arrows">
+   <button id="prev" aria-label="Previous games"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+   <button id="next" aria-label="Next games"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div></div>
+  <div class="rail"></div>
+ </section>
+ <section id="how" class="section"><h2 data-i="how">How it works</h2><div class="steps"></div></section>
+ <section class="section" id="faq"><h2 data-i="questions">Frequently asked questions</h2><div id="answers"></div></section>
+ <section class="end"><h2 data-i="ready">Ready for game night?</h2><button class="lime" data-join data-i="join">Join waitlist</button></section>
+</main>
+<footer><a class="brand" href="#top"><img src="logo.svg" alt="">Meeploria</a><button id="privacy" data-i="privacy">Privacy</button></footer>
+<dialog><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div id="content"></div></dialog>
+</body></html>
